@@ -209,7 +209,19 @@ public class AddSewaDialog extends javax.swing.JDialog {
             return;
         }
         
+        String nominalText = nominalField.getText().trim();
         double nominal = 0;
+        try {
+            nominal = Double.parseDouble(nominalText);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Nominal harus berupa angka",
+                "Input tidak valid",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
         if (nominal <= 0) {
             JOptionPane.showMessageDialog(
                     this,
